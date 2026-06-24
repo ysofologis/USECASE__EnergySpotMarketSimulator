@@ -1,0 +1,3 @@
+Admin credentials (in case you missed it earlier):
+ • Email: admin@energysim.example.com
+ • Password: admin1234

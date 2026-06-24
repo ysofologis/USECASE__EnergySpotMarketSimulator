@@ -1,0 +1,27 @@
+{% extends "accounts/profile_base.html" %}
+
+{% load humanize %}
+
+{% block content %}
+  <h2>Leaderboard</h2>
+  <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+    <thead>
+      <tr style="background:#f0f6ff;">
+        <th style="padding:8px 12px;border:1px solid #d0dce8;">Rank</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;">Player</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;text-align:right;">Total PnL</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;text-align:right;">Sessions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in players %}
+      <tr>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;">{{ forloop.counter }}</td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;"><a href="{{ profile_url }}?user_id={{ p.pk }}">{{ p.email }}</a></td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;text-align:right;">${{ p.profile.total_pnl|floatformat:2 }}</td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;text-align:right;">{{ p.profile.sessions_played }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock content %}

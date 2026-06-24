@@ -1,0 +1,27 @@
+{% extends "accounts/profile_base.html" %}
+
+{% load humanize %}
+
+{% block content %}
+<div class="container">
+  <div class="box">
+    <h2 class="title is-4">{{ profile.user.email }} — Profile</h2>
+    <div class="content">
+      <p><strong>Display name:</strong> {{ profile.preferred_display_name|default:profile.user.email }}</p>
+      <p><strong>Email:</strong> {{ profile.user.email }}</p>
+      <p><strong>User type:</strong> {{ profile.user.get_user_type_display }}</p>
+      <p><strong>Verified:</strong> {{ profile.user.is_verified|yesno:"Yes,No" }}</p>
+      <p><strong>Timezone:</strong> {{ profile.timezone }}</p>
+      <p><strong>Total PnL:</strong> <span class="has-text-weight-bold">${{ profile.total_pnl|floatformat:2 }}</span></p>
+      <p><strong>Sessions played:</strong> {{ profile.sessions_played }}</p>
+      <p><strong>Created:</strong> {{ profile.created_at|date:"Y-m-d H:i" }}</p>
+      <p><strong>Updated:</strong> {{ profile.updated_at|date:"Y-m-d H:i" }}</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <a class="button" href="{% url 'leaderboard' %}">&larr; Back to leaderboard</a>
+    <a class="button is-primary" href="{% url 'session_history' %}">View full session history &rarr;</a>
+  </div>
+</div>
+{% endblock %}

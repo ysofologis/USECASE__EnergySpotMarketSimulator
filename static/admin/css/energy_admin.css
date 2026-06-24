@@ -1,0 +1,111 @@
+/* Energy Market Simulator — Admin Custom Styles */
+:root {
+    --energy-orange: #FF6B35;
+    --energy-orange-dark: #E55A2B;
+    --state-draft: #6c757d;
+    --state-bidding: #0d6efd;
+    --state-locked: #6610f2;
+    --state-cleared: #198754;
+    --state-settled: #6f42c1;
+    --state-archived: #495057;
+}
+
+/* Header */
+#header {
+    background: var(--energy-orange) !important;
+    color: white !important;
+}
+
+#header a:link, #header a:visited {
+    color: white !important;
+}
+
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+    color: white !important;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: var(--energy-orange) !important;
+    color: white !important;
+}
+
+/* Row coloring */
+.row-bidding {
+    border-left: 4px solid var(--state-bidding) !important;
+    background: rgba(13, 110, 253, 0.05) !important;
+}
+
+.row-cleared {
+    border-left: 4px solid var(--state-cleared) !important;
+    background: rgba(25, 135, 84, 0.05) !important;
+}
+
+.row-locked {
+    border-left: 4px solid var(--state-locked) !important;
+    background: rgba(102, 16, 242, 0.05) !important;
+}
+
+.row-settled {
+    border-left: 4px solid var(--state-settled) !important;
+    background: rgba(111, 66, 193, 0.05) !important;
+}
+
+/* State badges */
+.state-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.state-DRAFT { background: var(--state-draft); }
+.state-BIDDING { background: var(--state-bidding); }
+.state-LOCKED { background: var(--state-locked); }
+.state-CLEARED { background: var(--state-cleared); }
+.state-SETTLED { background: var(--state-settled); }
+.state-ARCHIVED { background: var(--state-archived); }
+
+/* Plant type icons */
+.plant-icon {
+    display: inline-block;
+    width: 20px;
+    text-align: center;
+    margin-right: 4px;
+}
+
+/* Hover effects */
+#result_list tbody tr:hover {
+    background: rgba(255, 107, 53, 0.05) !important;
+}
+
+/* KPI cards on admin index */
+.kpi-card {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid var(--energy-orange);
+    min-width: 180px;
+}
+
+.kpi-card .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--energy-orange);
+}
+
+.kpi-card .kpi-label {
+    font-size: 12px;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form section */
+.form-row {
+    padding: 8px 0;
+}

@@ -1,0 +1,66 @@
+{% extends "accounts/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="container" style="max-width: 500px;">
+  <div class="box">
+    <h2 class="title is-4 has-text-centered">Create Account</h2>
+    
+    <form method="post" action="{% url 'account_signup' %}">
+      {% csrf_token %}
+      
+      {% if form.non_field_errors %}
+        <div class="notification is-danger is-light">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+      
+      {% for field in form %}
+        {% if field.name != 'password1' and field.name != 'password2' %}
+          <div class="field">
+            <label class="label">{{ field.label }}</label>
+            <div class="control">
+              {{ field }}
+              {% if field.errors %}
+                <p class="help is-danger">{{ field.errors|striptags }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+      
+      <div class="field">
+        <label class="label">Password</label>
+        <div class="control">
+          <input class="input" type="password" name="password1" placeholder="Choose a password" required>
+        </div>
+      </div>
+      
+      <div class="field">
+        <label class="label">Confirm Password</label>
+        <div class="control">
+          <input class="input" type="password" name="password2" placeholder="Confirm your password" required>
+        </div>
+      </div>
+      
+      <div class="field">
+        <div class="control">
+          <label class="checkbox">
+            <input type="checkbox" name="terms" value="1" required> I agree to the <a href="#">Terms and Conditions</a>
+          </label>
+        </div>
+      </div>
+      
+      <div class="field">
+        <div class="control">
+          <button class="button is-primary is-fullwidth" type="submit">Create Account</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  
+  <div class="has-text-centered">
+    <p>Already have an account? <a href="{% url 'account_login' %}">Sign in here</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'bulma/bulma.min.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name" class="is-flex is-flex-direction-column">
+    <a href="{% url 'accounts_index' %}" class="has-text-weight-bold is-size-4">{{ site_header }}</a>
+    <p class="has-text-grey is-size-7 mt-1">{{ branding.welcome }}</p>
+    <div class="mt-2">
+      {% for p in branding.demo_players %}
+        <span class="tag is-light is-size-7 mr-1 mb-1">
+          <strong>{{ p.display }}</strong> — {{ p.email }} <span class="has-text-success">(PnL: {{ p.pnl }})</span>
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block nav-global %}
+  <nav class="navbar is-light is-small">
+    <div class="navbar-menu">
+      <div class="navbar-start">
+        <a class="navbar-item" href="{% url 'accounts_index' %}">Home</a>
+        <a class="navbar-item" href="{% url 'leaderboard' %}">Leaderboard</a>
+        <a class="navbar-item" href="{% url 'session_history' %}">My Sessions</a>
+      </div>
+    </div>
+  </nav>
+{% endblock %}
+
+{% block content-wrapper %}
+  <main class="section">
+    <div class="container">
+      {{ block.super }}
+    </div>
+  </main>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "accounts/profile_base.html" %}
+
+{% block content %}
+<div class="container">
+  <div class="box">
+    <h2 class="title is-4">Session History</h2>
+    <p class="subtitle is-6">Overview of your trading sessions and performance.</p>
+
+    {% if sessions %}
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th class="has-text-right">Bids</th>
+            <th class="has-text-right">Dispatched MW</th>
+            <th class="has-text-right">PnL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sessions %}
+          <tr>
+            <td>{{ s.session.title }}</td>
+            <td>{{ s.session.date|date:"Y-m-d" }}</td>
+            <td>{{ s.session.get_market_type_display }}</td>
+            <td class="has-text-right">{{ s.bid_count }}</td>
+            <td class="has-text-right">{{ s.dispatched_mw|floatformat:2 }}</td>
+            <td class="has-text-right {% if s.total_pnl >= 0 %}has-text-success{% else %}has-text-danger{% endif %}">
+              ${{ s.total_pnl|floatformat:2 }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="notification is-light">
+      <p class="has-text-grey">No session history found. Submit bids in market sessions to see results here.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

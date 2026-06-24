@@ -1,0 +1,123 @@
+{% extends "accounts/profile_base.html" %}
+
+{% block content %}
+<div class="container">
+  <!-- Hero Section -->
+  <section class="hero is-primary is-small">
+    <div class="hero-body">
+      <div class="container">
+        <p class="title is-4">Energy Trading Simulator</p>
+        <p class="subtitle is-6">Welcome to the dashboard — Track performance, view rankings, and explore player profiles</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Cards -->
+  <div class="columns is-multiline is-variable is-4">
+    <div class="column is-4">
+      <div class="card">
+        <div class="card-content">
+          <p class="title is-5 has-text-primary">{{ demo_players|length }}</p>
+          <p class="subtitle is-6">Demo Players</p>
+        </div>
+      </div>
+    </div>
+    <div class="column is-4">
+      <div class="card">
+        <div class="card-content">
+          <p class="title is-5 has-text-success">${{ demo_players|sum:'total_pnl'|floatformat:0 }}</p>
+          <p class="subtitle is-6">Total PnL</p>
+        </div>
+      </div>
+    </div>
+    <div class="column is-4">
+      <div class="card">
+        <div class="card-content">
+          <p class="title is-5 has-text-info">{{ demo_players|sum:'sessions_played' }}</p>
+          <p class="subtitle is-6">Total Sessions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="box">
+    <div class="level">
+      <div class="level-left">
+        <div>
+          <p class="title is-5">Quick Actions</p>
+          <p class="is-size-7">Navigate to key sections</p>
+        </div>
+      </div>
+      <div class="level-right">
+        <div class="buttons">
+          <a class="button is-primary" href="{% url 'leaderboard' %}">
+            <span class="icon"><i class="fas fa-trophy"></i></span>
+            <span>Leaderboard</span>
+          </a>
+          <a class="button is-info" href="{% url 'profile_detail' user_id=request.user.pk %}">
+            <span class="icon"><i class="fas fa-user"></i></span>
+            <span>My Profile</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Players Table -->
+  <div class="box">
+    <div class="level">
+      <div class="level-left">
+        <p class="title is-5">Top Demo Players</p>
+      </div>
+      <div class="level-right">
+        <a class="button is-small is-light" href="{% url 'leaderboard' %}">View All</a>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Email</th>
+            <th class="has-text-right">Total PnL</th>
+            <th class="has-text-right">Sessions</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in demo_players %}
+          <tr>
+            <td>
+              <a href="{% url 'profile_detail' user_id=p.user.pk %}" class="has-text-weight-semibold">
+                {{ p.preferred_display_name|default:p.user.email|truncatechars:20 }}
+              </a>
+            </td>
+            <td class="is-size-7">{{ p.user.email|truncatechars:25 }}</td>
+            <td class="has-text-right">
+              <span class="tag {% if p.total_pnl >= 0 %}is-success{% else %}is-danger{% endif %}">
+                ${{ p.total_pnl|floatformat:2 }}
+              </span>
+            </td>
+            <td class="has-text-right">{{ p.sessions_played }}</td>
+            <td>
+              {% if p.user.is_active %}
+                <span class="tag is-success is-light">Active</span>
+              {% else %}
+                <span class="tag is-warning is-light">Inactive</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+{% endblock %}

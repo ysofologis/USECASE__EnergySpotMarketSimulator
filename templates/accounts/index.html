@@ -1,0 +1,33 @@
+{% extends "accounts/profile_base.html" %}
+
+{% block content %}
+<div style="max-width:720px;">
+  <h2>Energy Trading Simulator — Demo Players</h2>
+  <p>Welcome to the Energy Simulator dashboard. Use the links below to explore player profiles and the live leaderboard.</p>
+  <ul>
+    <li><a href="{{ leaderboard_url }}">Leaderboard — view all player rankings</a></li>
+  </ul>
+
+  <h3>Demo Players</h3>
+  <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+    <thead>
+      <tr style="background:#f0f6ff;">
+        <th style="padding:8px 12px;border:1px solid #d0dce8;">Display</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;">Email</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;text-align:right;">Total PnL</th>
+        <th style="padding:8px 12px;border:1px solid #d0dce8;text-align:right;">Sessions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in demo_players %}
+      <tr>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;"><a href="{{ profile_url }}?user_id={{ p.pk }}">{{ p.display }}</a></td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;">{{ p.email }}</td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;text-align:right;">${{ p.pnl }}</td>
+        <td style="padding:8px 12px;border:1px solid #e0e0e0;text-align:right;">{{ p.sessions }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

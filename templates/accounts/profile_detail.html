@@ -1,0 +1,20 @@
+{% extends "accounts/profile_base.html" %}
+
+{% block content %}
+<div style="max-width:720px;">
+  <h2>{{ profile.user.email }} — Profile</h2>
+  <div style="background:#fafafa;padding:16px;border-radius:6px;border:1px solid #e6e6e6;">
+    <p><strong>Display name:</strong> {{ profile.preferred_display_name|default:profile.user.email }}</p>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>User type:</strong> {{ profile.user.get_user_type_display }}</p>
+    <p><strong>Verified:</strong> {{ profile.user.is_verified|yesno:"Yes,No" }}</p>
+    <p><strong>Timezone:</strong> {{ profile.timezone }}</p>
+    <p><strong>Total PnL:</strong> ${{ profile.total_pnl|floatformat:2 }}</p>
+    <p><strong>Sessions played:</strong> {{ profile.sessions_played }}</p>
+    <p><strong>Created:</strong> {{ profile.created_at|date:"Y-m-d H:i" }}</p>
+    <p><strong>Updated:</strong> {{ profile.updated_at|date:"Y-m-d H:i" }}</p>
+  </div>
+  <br>
+  <a href="{% url 'profile_list' %}" style="text-decoration:none;">&larr; Back to leaderboard</a>
+</div>
+{% endblock %}

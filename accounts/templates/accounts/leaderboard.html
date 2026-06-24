@@ -1,0 +1,31 @@
+{% extends "accounts/profile_base.html" %}
+
+{% load humanize %}
+
+{% block content %}
+  <div class="box">
+    <h2 class="title is-4">Leaderboard</h2>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th class="has-text-right">Total PnL</th>
+            <th class="has-text-right">Sessions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in players %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="{% url 'profile_detail' user_id=p.user.pk %}">{{ p.user.email }}</a></td>
+            <td class="has-text-right">${{ p.total_pnl|floatformat:2 }}</td>
+            <td class="has-text-right">{{ p.sessions_played }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock content %}
